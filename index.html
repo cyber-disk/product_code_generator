@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Product Post Builder</title>
+  <style>
+    body{
+      font-family: Arial;
+      background:#f4f6f9;
+      display:flex;
+      gap:20px;
+      padding:20px;
+    }
+
+    .panel{
+      width:50%;
+      background:#fff;
+      padding:20px;
+      border-radius:12px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+      overflow:auto;
+      height:90vh;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:10px;
+      margin:6px 0;
+      border-radius:6px;
+      border:1px solid #ddd;
+    }
+
+    button{
+      background:#ff3d00;
+      color:#fff;
+      padding:10px 15px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      margin-top:10px;
+    }
+
+    pre{
+      white-space:pre-wrap;
+      background:#111;
+      color:#0f0;
+      padding:15px;
+      border-radius:10px;
+      height:90vh;
+      overflow:auto;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- INPUT FORM -->
+<div class="panel">
+  <h2>Product Builder</h2>
+
+  <input id="title" placeholder="Product Title">
+
+  <input id="mrp" placeholder="MRP (e.g. 48510)">
+  <input id="price" placeholder="Offer Price (e.g. 39900)">
+
+  <input id="img1" placeholder="Image 1 URL">
+  <input id="img2" placeholder="Image 2 URL">
+  <input id="img3" placeholder="Image 3 URL">
+
+  <textarea id="desc" placeholder="Description (one line each feature, separated by | )"></textarea>
+
+  <input id="buy" placeholder="Buy Link">
+
+  <button onclick="generate()">Generate Code</button>
+</div>
+
+<!-- OUTPUT -->
+<div class="panel">
+  <h2>Generated HTML</h2>
+  <pre id="output"></pre>
+</div>
+
+<script>
+function generate(){
+
+  let title = document.getElementById("title").value;
+  let mrp = document.getElementById("mrp").value;
+  let price = document.getElementById("price").value;
+  let img1 = document.getElementById("img1").value;
+  let img2 = document.getElementById("img2").value;
+  let img3 = document.getElementById("img3").value;
+  let desc = document.getElementById("desc").value.split("|");
+  let buy = document.getElementById("buy").value;
+
+  let descList = "";
+  desc.forEach(d=>{
+    descList += `<li>${d.trim()}</li>`;
+  });
+
+  let html = `
+<div style="background:#f4f6f9;padding:20px;">
+<div style="background:#fff;padding:20px;border-radius:12px;max-width:900px;margin:auto;">
+
+<h1>${title}</h1>
+
+<div style="display:flex;overflow:hidden;">
+  <img src="${img1}" style="width:100%">
+</div>
+
+<div style="display:flex;gap:10px;margin-top:10px;">
+  <img src="${img2}" style="width:50%">
+  <img src="${img3}" style="width:50%">
+</div>
+
+<div style="margin-top:15px;padding:15px;background:#fafafa;border-radius:10px;">
+  <div style="text-decoration:line-through;">MRP: ₹${mrp}</div>
+  <div style="color:green;font-size:20px;font-weight:bold;">Offer Price: ₹${price}</div>
+
+  <a href="${buy}" style="display:inline-block;margin-top:10px;padding:10px 15px;background:orange;color:#fff;text-decoration:none;border-radius:8px;">
+    Buy Now
+  </a>
+</div>
+
+<h3>Description</h3>
+<ul>
+${descList}
+</ul>
+
+</div>
+</div>
+  `;
+
+  document.getElementById("output").innerText = html;
+}
+</script>
+
+</body>
+</html>
