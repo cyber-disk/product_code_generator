@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Advanced Product Builder</title>
+
+<style>
+body{
+  font-family:Arial;
+  display:flex;
+  gap:20px;
+  padding:20px;
+  background:#f4f6f9;
+}
+
+.panel{
+  width:50%;
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+  height:90vh;
+  overflow:auto;
+}
+
+input, textarea{
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+  border-radius:6px;
+  border:1px solid #ddd;
+}
+
+button{
+  background:#ff3d00;
+  color:#fff;
+  padding:10px 15px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+pre{
+  white-space:pre-wrap;
+  background:#111;
+  color:#0f0;
+  padding:15px;
+  border-radius:10px;
+  height:90vh;
+  overflow:auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FORM -->
+<div class="panel">
+<h2>Product Builder (10 Images + Slider)</h2>
+
+<input id="title" placeholder="Product Title">
+
+<input id="mrp" placeholder="MRP">
+<input id="price" placeholder="Offer Price">
+
+<h4>Image URLs (Max 10)</h4>
+<input id="img1" placeholder="Image 1">
+<input id="img2" placeholder="Image 2">
+<input id="img3" placeholder="Image 3">
+<input id="img4" placeholder="Image 4">
+<input id="img5" placeholder="Image 5">
+<input id="img6" placeholder="Image 6">
+<input id="img7" placeholder="Image 7">
+<input id="img8" placeholder="Image 8">
+<input id="img9" placeholder="Image 9">
+<input id="img10" placeholder="Image 10">
+
+<textarea id="desc" placeholder="Description (use | separator)"></textarea>
+
+<input id="buy" placeholder="Buy Link">
+
+<button onclick="generate()">Generate Code</button>
+</div>
+
+<!-- OUTPUT -->
+<div class="panel">
+<h2>Generated HTML</h2>
+<pre id="output"></pre>
+</div>
+
+<script>
+function generate(){
+
+let title = document.getElementById("title").value;
+let mrp = document.getElementById("mrp").value;
+let price = document.getElementById("price").value;
+let buy = document.getElementById("buy").value;
+
+let desc = document.getElementById("desc").value.split("|");
+
+let images = [
+img1.value,img2.value,img3.value,img4.value,img5.value,
+img6.value,img7.value,img8.value,img9.value,img10.value
+].filter(i => i.trim() !== "");
+
+let imgSlides = "";
+images.forEach((img,i)=>{
+imgSlides += `
+<div class="slide">
+<img src="${img}" style="width:100%;border-radius:10px;">
+</div>`;
+});
+
+let descList = "";
+desc.forEach(d=>{
+descList += `<li>${d.trim()}</li>`;
+});
+
+let html = `
+<div style="background:#f4f6f9;padding:20px;">
+<div style="background:#fff;padding:20px;border-radius:12px;max-width:900px;margin:auto;">
+
+<h1>${title}</h1>
+
+<!-- SLIDER -->
+<div class="slider">
+${imgSlides}
+</div>
+
+<div style="margin-top:15px;padding:15px;background:#fafafa;border-radius:10px;">
+<div style="text-decoration:line-through;">MRP: ₹${mrp}</div>
+<div style="color:green;font-size:20px;font-weight:bold;">Offer: ₹${price}</div>
+
+<a href="${buy}" style="display:inline-block;margin-top:10px;padding:10px 15px;background:orange;color:#fff;text-decoration:none;border-radius:8px;">
+Buy Now
+</a>
+</div>
+
+<h3>Description</h3>
+<ul>${descList}</ul>
+
+</div>
+</div>
+
+<style>
+.slider{
+display:flex;
+overflow:hidden;
+width:100%;
+position:relative;
+}
+
+.slide{
+min-width:100%;
+animation:slide 20s infinite;
+}
+
+@keyframes slide{
+0%{transform:translateX(0);}
+10%{transform:translateX(0);}
+20%{transform:translateX(-100%);}
+30%{transform:translateX(-100%);}
+40%{transform:translateX(-200%);}
+50%{transform:translateX(-200%);}
+60%{transform:translateX(-300%);}
+70%{transform:translateX(-300%);}
+80%{transform:translateX(-400%);}
+100%{transform:translateX(0);}
+}
+</style>
+`;
+
+document.getElementById("output").innerText = html;
+}
+</script>
+
+</body>
+</html>
